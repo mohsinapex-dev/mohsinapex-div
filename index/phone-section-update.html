@@ -1,0 +1,308 @@
+<!-- Updated 3D Phone Showcase Section with Electric Effect and Mouse Rotation -->
+
+<style>
+/* Add this CSS to your existing styles */
+.phone-showcase {
+  position: relative;
+  padding: 80px 40px;
+  perspective: 2500px;
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 80px;
+  align-items: center;
+  min-height: 650px;
+  overflow: hidden;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.phone-info {
+  padding: 20px;
+}
+
+.phone-info h3 {
+  font-size: 42px;
+  margin: 0 0 20px;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.phone-info p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.phone-features {
+  display: grid;
+  gap: 18px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: 0.4s ease;
+}
+
+.feature-item:hover {
+  background: rgba(212, 175, 55, 0.12);
+  border-color: var(--accent);
+  transform: translateX(12px);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--gold-gradient);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  font-size: 22px;
+  flex-shrink: 0;
+  box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+
+.feature-text h4 {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.feature-text p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.phone-container {
+  position: relative;
+  width: 260px;
+  height: 520px;
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out;
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.9));
+  cursor: grab;
+  margin: 0 auto;
+}
+
+.phone-container:active {
+  cursor: grabbing;
+}
+
+/* Electric Current Effect */
+.electric-effect {
+  position: absolute;
+  inset: -5px;
+  border-radius: 38px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.electric-bolt {
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, var(--accent2), var(--accent), transparent);
+  box-shadow: 
+    0 0 10px var(--accent2),
+    0 0 20px var(--accent),
+    0 0 30px rgba(212, 175, 55, 0.5);
+  animation: electricFlow 2s linear infinite;
+  opacity: 0.9;
+}
+
+.electric-bolt:nth-child(1) {
+  left: 8%;
+  animation-delay: 0s;
+}
+
+.electric-bolt:nth-child(2) {
+  right: 8%;
+  animation-delay: 0.5s;
+}
+
+.electric-bolt:nth-child(3) {
+  left: 25%;
+  animation-delay: 1s;
+}
+
+.electric-bolt:nth-child(4) {
+  right: 25%;
+  animation-delay: 1.5s;
+}
+
+@keyframes electricFlow {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 968px) {
+  .phone-showcase {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 50px;
+  }
+
+  .phone-info {
+    order: 2;
+  }
+
+  .phone-container {
+    order: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .phone-container {
+    width: 220px;
+    height: 440px;
+  }
+
+  .phone-info h3 {
+    font-size: 32px;
+  }
+}
+</style>
+
+<!-- HTML Section -->
+<section class="reveal">
+  <h2>Responsive Design Excellence</h2>
+  <p class="sub">Pixel-perfect mobile experiences with stunning animations and interactions</p>
+  
+  <div class="phone-showcase">
+    <div class="phone-info">
+      <h3>Mobile-First Development</h3>
+      <p>Every website I create is meticulously crafted for flawless mobile performance, ensuring your users get the best experience on any device.</p>
+      
+      <div class="phone-features">
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <div class="feature-text">
+            <h4>Responsive Design</h4>
+            <p>Adapts perfectly to all screen sizes</p>
+          </div>
+        </div>
+        
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <div class="feature-text">
+            <h4>Lightning Fast</h4>
+            <p>Optimized for speed and performance</p>
+          </div>
+        </div>
+        
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-paint-brush"></i>
+          </div>
+          <div class="feature-text">
+            <h4>Smooth Animations</h4>
+            <p>Engaging micro-interactions</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone-container" id="phoneContainer">
+      <div class="electric-effect">
+        <div class="electric-bolt"></div>
+        <div class="electric-bolt"></div>
+        <div class="electric-bolt"></div>
+        <div class="electric-bolt"></div>
+      </div>
+      <div class="phone-glow"></div>
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-content">
+            <div class="phone-website">
+              <div style="width: 100%; height: 28px; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 8px 8px 0 0; display: flex; align-items: center; padding: 0 10px; gap: 5px;">
+                <div style="width: 7px; height: 7px; background: #fff; border-radius: 50%;"></div>
+                <div style="width: 7px; height: 7px; background: #fff; border-radius: 50%;"></div>
+                <div style="width: 7px; height: 7px; background: #fff; border-radius: 50%;"></div>
+              </div>
+              <div style="padding: 15px; text-align: center;">
+                <div style="width: 55px; height: 55px; background: var(--gold-gradient); border-radius: 50%; margin: 18px auto;"></div>
+                <div style="height: 9px; background: #ddd; border-radius: 5px; margin: 10px 0;"></div>
+                <div style="height: 9px; background: #ddd; border-radius: 5px; width: 75%; margin: 10px auto;"></div>
+                <div style="height: 28px; background: var(--gold-gradient); border-radius: 8px; margin: 18px 0;"></div>
+              </div>
+            </div>
+            <p style="color: #fff; margin-top: 12px; font-size: 13px; font-weight: 600; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">Mobile-First Design</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-footer">
+    <div class="links">
+      <a href="#featured">View Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="contact-mini">
+      <a href="mailto:mohsinapex.dev@gmail.com">Email</a>
+    </div>
+  </div>
+</section>
+
+<!-- JavaScript for Mouse Rotation -->
+<script>
+// Phone 3D Mouse Rotation
+const phoneContainer = document.getElementById('phoneContainer');
+let isMouseOver = false;
+
+phoneContainer.addEventListener('mouseenter', () => {
+  isMouseOver = true;
+});
+
+phoneContainer.addEventListener('mouseleave', () => {
+  isMouseOver = false;
+  phoneContainer.style.transform = 'rotateY(0deg) rotateX(0deg)';
+});
+
+phoneContainer.addEventListener('mousemove', (e) => {
+  if (!isMouseOver) return;
+  
+  const rect = phoneContainer.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  
+  const centerX = rect.width / 2;
+  const centerY = rect.height / 2;
+  
+  const rotateX = ((y - centerY) / centerY) * -15;
+  const rotateY = ((x - centerX) / centerX) * 15;
+  
+  phoneContainer.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+});
+</script>
